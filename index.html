@@ -13,7 +13,10 @@
     <style>
         /* Custom styles for print media to ensure clean ticket layout */
         @media print {
-            body {
+            @page {
+                margin: 0;
+            }
+            html, body {
                 margin: 0;
                 padding: 0;
             }
@@ -25,13 +28,17 @@
             #status-message {
                 display: none !important;
             }
+            #output-section {
+                margin: 0;
+                padding: 0;
+            }
             #tickets-output {
                 display: block;
                 width: 100%;
                 /* Force 2-column grid for printing */
                 display: grid !important; 
                 grid-template-columns: 1fr 1fr;
-                gap: 4px;
+                gap: 2px;
                 background-color: white;
                 box-shadow: none;
                 padding: 0; 
@@ -40,17 +47,17 @@
                 /* Vertical stack for QR and text */
                 flex-direction: column;
                 align-items: center;
-                gap: 0.25rem; 
+                gap: 0.2rem; 
                 break-inside: avoid;
                 page-break-inside: avoid;
-                margin-bottom: 2px;
+                margin: 0;
                 border: 1px dotted #ccc;
-                padding: 2px; /* Further reduced padding for more tickets per page */
+                padding: 1px; /* Further reduced padding for more tickets per page */
                 display: flex; /* Keep flex for centering */
             }
             .qr-code-canvas {
-                width: 180px !important; /* Larger QR for better print scan reliability */
-                height: 180px !important;
+                width: 160px !important; /* Slightly smaller QR to help fit 6 per page */
+                height: 160px !important;
                 margin-bottom: 0; /* REMOVED extra space */
             }
             .ticket-info {
