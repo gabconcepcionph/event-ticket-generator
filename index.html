@@ -44,7 +44,7 @@
                 break-inside: avoid;
                 page-break-inside: avoid;
                 margin-bottom: 2px;
-                border: 1px solid #ccc;
+                border: 1px dotted #ccc;
                 padding: 2px; /* Further reduced padding for more tickets per page */
                 display: flex; /* Keep flex for centering */
             }
@@ -63,9 +63,9 @@
             font-family: 'Inter', sans-serif;
         }
 
-        /* Default screen display for tickets (2-col responsive grid) */
+        /* Default screen display for tickets (2-column grid like print) */
         #tickets-output {
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         /* Larger QR for screen display */
@@ -400,7 +400,7 @@
                 // 3. Create the ticket container and QR placeholder
                 const ticketDiv = document.createElement('div');
                 // IMPORTANT: Removed space-y-2 from the class list for tight spacing
-                ticketDiv.className = 'ticket-container p-4 bg-white border border-gray-200 rounded-lg shadow-md flex flex-col items-center transition hover:shadow-lg';
+                ticketDiv.className = 'ticket-container p-4 bg-white border-2 border-dotted border-gray-300 rounded-lg flex flex-col items-center';
                 
                 const ticketId = `qr-${count++}`;
                 
